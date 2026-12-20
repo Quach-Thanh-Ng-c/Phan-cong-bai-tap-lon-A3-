@@ -14,9 +14,9 @@ Thành viên nhóm
 Cách biên dịch và chạy
 Cần bật chuẩn C++17 khi biên dịch:
 - Dev-C++: vào Tools -> Compiler Options, thêm '-std=c++17', sau đó mở file '.cpp' chính và bấm F11.
-- g++: chạy lệnh 'g++ -std=c++17' *.cpp -o main` rồi chạy './main' (hoặc `main.exe` trên Windows).
+- g++: chạy lệnh 'g++ -std=c++17' *.cpp -o main` rồi chạy './main' (hoặc 'main.exe' trên Windows).
 
 Lưu ý làm việc
 - Công việc và lỗi kiểm thử theo dõi trong tab Issues.
 - Mỗi người làm trên nhánh riêng rồi mở Pull Request để nhóm trưởng duyệt và gộp vào main.
-- Nhật ký sử dụng AI ghi trong file `AI_LOG.md`.
+- Nhật ký sử dụng AI ghi trong file 'AI_LOG.md'.
