@@ -1,0 +1,31 @@
+1. Don thuong
+Ma don: DH01
+Nguoi gui: Nguyen Van An, 0901111222, Ha Noi
+Nguoi nhan: Tran Thi Binh, 0903333444, Phu Tho
+Khoi luong: 2.5 kg
+Kich thuoc: 20 x 15 x 10 cm
+Khoang cach: 5 km
+
+2. Don nhanh
+Ma don: DH02
+Nguoi gui: Le Hoang Nam, 0912222333, Vinh Phuc
+Nguoi nhan: Pham Minh Chau, 0914444555, Ha Noi
+Khoi luong: 5 kg
+Kich thuoc: 30 x 20 x 15 cm
+Khoang cach: 10 km
+
+3. Don hoa toc
+Ma don: DH03
+Nguoi gui: Vu Dinh Khoi, 0981111222, Ha Noi
+Nguoi nhan: Do Lan Phuong, 0983333444, Ha Noi
+Khoi luong: 1.5 kg
+Kich thuoc: 15 x 10 x 10 cm
+Khoang cach: 8 km
+
+4. Don cong kenh
+Ma don: DH04
+Nguoi gui: Bui Tuan Kiet, 0975555666, Ha Noi
+Nguoi nhan: Hoang Thi Mai, 0977777888, Bac Ninh
+Khoi luong: 35 kg
+Kich thuoc: 80 x 60 x 50 cm
+Khoang cach: 15 km
