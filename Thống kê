@@ -1,0 +1,19 @@
+#ifndef THONG_KE_H
+#define THONG_KE_H
+
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+// Chuc nang 6: Thong ke thu nhap theo shipper
+inline void XuLyThongKeShipper(const QuanLyGiaoHang &ql) {
+    ql.ThongKeTheoShipper();
+}
+
+// Chuc nang 7: Thong ke don va doanh thu theo loai dich vu
+inline void XuLyThongKeDichVu(const QuanLyGiaoHang &ql) {
+    ql.ThongKeTheoDichVu();
+}
+
+#endif
