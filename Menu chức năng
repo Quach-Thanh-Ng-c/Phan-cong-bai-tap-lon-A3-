@@ -1,0 +1,92 @@
+#ifndef MENU_7_CHUC_NANG_H
+#define MENU_7_CHUC_NANG_H
+
+#include <iostream>
+#include <iomanip>
+#include "InputHelper.h"
+#include "ChiTietDon.h"
+#include "ThongKe.h"
+using namespace std;
+
+inline void XuLyTaoDon(QuanLyGiaoHang &ql) {
+    cout << "\n--- TAO DON HANG MOI ---\n";
+    int loai = DocSoNguyen("Chon loai don (1:Thuong, 2:Nhanh, 3:HoaToc, 4:CongKenh): ", 1, 4);
+    string ma = DocChuoi("Ma don hang: ");
+    if (ql.TimDonTheoMa(ma)) {
+        cout << "[LOI NGHIEP VU] Ma don '" << ma << "' da ton tai!\n";
+        return;
+    }
+    DonHang* d = DonHangFactory::TaoDonHang(loai);
+    d->Nhap(ma);
+    double cuoc = d->TinhCuoc(ql.getBoTinhCuoc());
+    double tg   = d->ThoiGianDuKien();
+    if (ql.ThemDon(d)) {
+        cout << "[THANH CONG] Da tao " << ma << " (" << d->getLoaiDichVu() << ") | Cuoc tam tinh: "
+             << fixed << setprecision(0) << cuoc << " VND | Du kien: "
+             << fixed << setprecision(1) << tg << " gio.\n";
+    }
+}
+
+inline void XuLyChonCachTinhCuoc(QuanLyGiaoHang &ql) {
+    cout << "\n--- CHON CACH TINH CUOC ---\n";
+    cout << "1. Theo can nang (8.000 VND/kg)\n";
+    cout << "2. Theo khoang cach (12.000 + 5.000 VND/km)\n";
+    cout << "3. Theo the tich quy doi (D*R*C/5000)\n";
+    int c = DocSoNguyen("Chon chien luoc (1-3): ", 1, 3);
+    if (c == 1) ql.ChonCachTinhCuoc(new TinhCuocTheoCanNang());
+    else if (c == 2) ql.ChonCachTinhCuoc(new TinhCuocTheoKhoangCach());
+    else ql.ChonCachTinhCuoc(new TinhCuocTheoTheTich());
+    cout << "[THANH CONG] Cach tinh cuoc hien tai: " << ql.getBoTinhCuoc().getTen() << endl;
+}
+
+inline void XuLyPhanCong(QuanLyGiaoHang &ql) {
+    cout << "\n--- PHAN CONG SHIPPER ---\n";
+    if (ql.getSoDon() == 0) { cout << "[THONG BAO] Chua co don hang nao! Hay tao don truoc.\n"; return; }
+    ql.InDanhSachDon();
+    ql.InDanhSachShipper();
+    string maDon = DocChuoi("Nhap ma don hang: ");
+    string maSP  = DocChuoi("Nhap ma shipper : ");
+    ql.PhanCongShipper(maDon, maSP);
+}
+
+inline void XuLyCapNhatTrangThai(QuanLyGiaoHang &ql) {
+    cout << "\n--- CAP NHAT TRANG THAI DON HANG ---\n";
+    if (ql.getSoDon() == 0) { cout << "[THONG BAO] Chua co don hang nao!\n"; return; }
+    ql.InDanhSachDon();
+    string maDon = DocChuoi("Nhap ma don hang: ");
+    int c = DocSoNguyen("Trang thai moi (1:Moi, 2:DangGiao, 3:DaGiao, 4:Huy): ", 1, 4);
+    TrangThai ds[4] = { TrangThai::Moi, TrangThai::DangGiao, TrangThai::DaGiao, TrangThai::Huy };
+    ql.CapNhatTrangThai(maDon, ds[c - 1]);
+}
+
+inline void ChayMenu7ChucNang(QuanLyGiaoHang &ql) {
+    int chon;
+    do {
+        cout << "\n===== QUAN LY GIAO HANG CHANG CUOI =====\n";
+        cout << "1. Tao don hang moi\n";
+        cout << "2. Chon cach tinh cuoc (" << ql.getBoTinhCuoc().getTen() << ")\n";
+        cout << "3. Phan cong shipper\n";
+        cout << "4. Cap nhat trang thai don hang\n";
+        cout << "5. Tra cuu don hang\n";
+        cout << "6. Thong ke thu nhap theo shipper\n";
+        cout << "7. Thong ke don va doanh thu theo loai dich vu\n";
+        cout << "0. Thoat\n";
+
+        chon = DocSoNguyen("Chon chuc nang (0-7): ", 0, 7);
+        switch (chon) {
+            case 1: XuLyTaoDon(ql);           break;
+            case 2: XuLyChonCachTinhCuoc(ql); break;
+            case 3: XuLyPhanCong(ql);         break;
+            case 4: XuLyCapNhatTrangThai(ql); break;
+            case 5: XuLyTraCuu(ql);           break;
+            case 6: XuLyThongKeShipper(ql);   break;
+            case 7: XuLyThongKeDichVu(ql);    break;
+            case 0:
+                ql.LuuCSV();
+                cout << "Da luu du lieu CSV va thoat chuong trinh.\n";
+                break;
+        }
+    } while (chon != 0);
+}
+
+#endif
