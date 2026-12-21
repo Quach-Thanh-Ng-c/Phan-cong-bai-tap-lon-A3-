@@ -1,0 +1,23 @@
+#ifndef KHOI_LUONG_QUY_DOI_H
+#define KHOI_LUONG_QUY_DOI_H
+
+// Cong thuc quy doi the tich chuan: (Dai * Rong * Cao) / 5000
+inline double TinhKhoiLuongQuyDoi(double daiCm, double rongCm, double caoCm) {
+    return (daiCm * rongCm * caoCm) / 5000.0;
+}
+
+// Khoi luong tinh cuoc = max(khoi luong thuc te, khoi luong quy doi)
+inline double TinhKhoiLuongTinhCuoc(double klThucKg, double daiCm, double rongCm, double caoCm) {
+    double klQuyDoi = TinhKhoiLuongQuyDoi(daiCm, rongCm, caoCm);
+    return (klThucKg > klQuyDoi) ? klThucKg : klQuyDoi;
+}
+
+// Lay canh lon nhat de kiem tra dieu kien xe may / xe tai
+inline double TimCanhLonNhat(double daiCm, double rongCm, double caoCm) {
+    double m = daiCm;
+    if (rongCm > m) m = rongCm;
+    if (caoCm > m)  m = caoCm;
+    return m;
+}
+
+#endif
