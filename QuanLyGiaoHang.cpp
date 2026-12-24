@@ -30,12 +30,12 @@ bool QuanLyGiaoHang::ThemDon(unique_ptr<DonHang> d) {
         cout << "[LOI NGHIEP VU] Khong the them don vi danh sach day!\n";
         return false;
     }
-    DsDon.push_back(std::move(d));
+    DsDon.push_back(move(d));
     return true;
 }
 
 void QuanLyGiaoHang::ChonCachTinhCuoc(unique_ptr<CachTinhCuoc> ct) {
-    if (ct) BoTinhCuoc = std::move(ct);
+    if (ct) BoTinhCuoc = move(ct);
 }
 
 // Cac ham tim kiem chi tra ve con tro de su dung, khong giao quyen so huu.

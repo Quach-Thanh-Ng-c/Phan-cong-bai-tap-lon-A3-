@@ -2,9 +2,12 @@
 #define NHAPLIEU_H
 
 #include <string>
+#include <iostream>
 
-std::string DocChuoi(std::string nhac);
-int DocSoNguyen(std::string nhac, int minVal, int maxVal);
-double DocSoThuc(std::string nhac, double minVal, double maxVal);
+using namespace std;
+
+string DocChuoi(string nhac);
+int DocSoNguyen(string nhac, int minVal, int maxVal);
+double DocSoThuc(string nhac, double minVal, double maxVal);
 
 #endif

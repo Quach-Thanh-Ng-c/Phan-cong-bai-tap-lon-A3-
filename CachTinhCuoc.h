@@ -2,6 +2,9 @@
 #define CACHTINHCUOC_H
 
 #include <string>
+#include <iostream>
+
+using namespace std;
 
 class DonHang;
 
@@ -9,7 +12,7 @@ class CachTinhCuoc {
 public:
     virtual ~CachTinhCuoc() {}
     virtual double Tinh(const DonHang &Don) const = 0;
-    virtual std::string getTen() const = 0;
+    virtual string getTen() const = 0;
 };
 
 class TinhCuocTheoCanNang : public CachTinhCuoc {
@@ -17,7 +20,7 @@ class TinhCuocTheoCanNang : public CachTinhCuoc {
 public:
     TinhCuocTheoCanNang() : DonGiaKg(8000) {}
     double Tinh(const DonHang &Don) const override;
-    std::string getTen() const override { return "Theo Can Nang"; }
+    string getTen() const override { return "Theo Can Nang"; }
 };
 
 class TinhCuocTheoKhoangCach : public CachTinhCuoc {
@@ -25,7 +28,7 @@ class TinhCuocTheoKhoangCach : public CachTinhCuoc {
 public:
     TinhCuocTheoKhoangCach() : PhiMoCua(12000), DonGiaKm(5000) {}
     double Tinh(const DonHang &Don) const override;
-    std::string getTen() const override { return "Theo Khoang Cach"; }
+    string getTen() const override { return "Theo Khoang Cach"; }
 };
 
 class TinhCuocTheoTheTich : public CachTinhCuoc {
@@ -33,7 +36,7 @@ class TinhCuocTheoTheTich : public CachTinhCuoc {
 public:
     TinhCuocTheoTheTich() : DonGiaKg(8000) {}
     double Tinh(const DonHang &Don) const override;
-    std::string getTen() const override { return "Theo The Tich Quy Doi"; }
+    string getTen() const override { return "Theo The Tich Quy Doi"; }
 };
 
 #endif

@@ -28,7 +28,7 @@ void XuLyTaoDon(QuanLyGiaoHang &ql) {
     if (d->getKhoiLuongKg() > 500) {
         cout << "[CANH BAO] Don vuot 500 kg. Hien khong co xe phu hop.\n";
     }
-    if (ql.ThemDon(std::move(d))) {
+    if (ql.ThemDon(move(d))) {
         cout << "[THANH CONG] Da tao " << ma << " (" << tenLoai << ") | Cuoc tam tinh: "
              << fixed << setprecision(0) << cuoc << " VND | Du kien: "
              << fixed << setprecision(1) << tg << " gio.\n";
